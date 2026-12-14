@@ -1,0 +1,46 @@
+# RangDesk — run on the shop's server PC:  docker compose up -d --build
+# Then open http://<server-ip>:3000 from any till, tablet or phone on the shop network.
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-rangdesk}
+      POSTGRES_USER: ${POSTGRES_USER:-rangdesk}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  backend:
+    build: ./backend
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    env_file: .env
+    environment:
+      DATABASE_ENGINE: postgres
+      POSTGRES_HOST: db
+      MEDIA_ROOT: /data/media
+    volumes:
+      - media:/data/media
+
+  frontend:
+    build:
+      context: ./frontend
+      args:
+        BACKEND_URL: http://backend:8000
+    restart: unless-stopped
+    depends_on:
+      - backend
+    ports:
+      - "${HTTP_PORT:-3000}:3000"
+
+volumes:
+  pgdata:
+  media:

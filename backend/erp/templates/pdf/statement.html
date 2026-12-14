@@ -1,0 +1,18 @@
+{% extends "pdf/base.html" %}
+{% load rd %}
+{% block doc %}
+<div class="t">{% if lang == 'ur' %}<span class="ur">کھاتہ اسٹیٹمنٹ</span>{% else %}Statement{% endif %}</div>
+<div class="num muted">{{ now|local }}</div>
+{% endblock %}
+{% block body %}
+<div class="box" style="margin-bottom: 12px; display: flex; justify-content: space-between">
+  <div><div style="font-weight: 700">{% if lang == 'ur' and c.name_ur %}<span class="ur">{{ c.name_ur }}</span>{% else %}{{ c.name_en }}{% endif %}</div><div class="num muted">{{ c.phone }}</div></div>
+  <div style="text-align: end"><div class="muted">{% if lang == 'ur' %}<span class="ur">موجودہ بیلنس</span>{% else %}Balance due{% endif %}</div><div class="num" style="font-size: 14pt; font-weight: 700">Rs {{ balance|rs }}</div></div>
+</div>
+<table>
+<thead><tr><th>Date</th><th>Ref</th><th>Details</th><th class="e">Debit</th><th class="e">Credit</th><th class="e">Balance</th></tr></thead>
+<tbody>
+{% for r in rows %}<tr><td class="num">{{ r.date|local:"d M Y" }}</td><td class="num">{{ r.source_no }}</td><td>{{ r.memo }}</td><td class="e num">{% if r.debit %}{{ r.debit|rs }}{% endif %}</td><td class="e num">{% if r.credit %}{{ r.credit|rs }}{% endif %}</td><td class="e num">{{ r.balance|rs }}</td></tr>{% empty %}<tr><td colspan="6" class="muted">No entries.</td></tr>{% endfor %}
+</tbody>
+</table>
+{% endblock %}

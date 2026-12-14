@@ -1,0 +1,15 @@
+.prt{font-family:var(--f-lat);color:#000;background:#fff;margin:0 auto;padding:4mm 3mm;font-size:12px;line-height:1.35}
+.prt.w80{width:80mm}.prt.w58{width:58mm;font-size:10.5px}
+.prt .ur{font-family:var(--f-ur);line-height:1.9;direction:rtl}
+.prt .c{text-align:center}.prt .r{text-align:right}.prt .b{font-weight:800}
+.prt .num{font-variant-numeric:tabular-nums;direction:ltr;unicode-bidi:isolate}
+.prt hr{border:0;border-top:1px dashed #000;margin:2mm 0}
+.prt table{width:100%;border-collapse:collapse}
+.prt td{vertical-align:top;padding:.6mm 0}
+.prt .tot td{font-size:1.25em;font-weight:800;padding-top:1.5mm}
+.prt .row2{display:flex;justify-content:space-between;gap:2mm}
+.prt-bar{font-family:system-ui,sans-serif;display:flex;gap:8px;justify-content:center;padding:12px;background:#F2EFE8;border-bottom:1px solid #ddd}
+.prt-bar button{height:38px;padding:0 16px;border-radius:10px;border:1px solid #ccc;background:#fff;font-weight:700;cursor:pointer}
+.prt-bar button.pri{background:#00806B;color:#fff;border-color:#00806B}
+@page{margin:0}
+@media print{.prt-bar{display:none}body{background:#fff!important}}

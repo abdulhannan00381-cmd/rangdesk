@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="{{ lang|default:'en' }}" dir="{% if lang == 'ur' %}rtl{% else %}ltr{% endif %}">
+<head>
+<meta charset="utf-8">
+<style>
+@page { size: A4; margin: 14mm 13mm 16mm; @bottom-center { content: "Page " counter(page) " of " counter(pages); font: 8pt "Noto Sans", sans-serif; color: #777; } }
+* { box-sizing: border-box; }
+body { font-family: "Noto Sans", "DejaVu Sans", sans-serif; font-size: 9.5pt; color: #15201C; margin: 0; }
+.ur, [lang=ur], html[dir=rtl] body { font-family: "Noto Nastaliq Urdu", "Noto Naskh Arabic", "Noto Sans Arabic", "Noto Sans", sans-serif; line-height: 2; }
+.num { unicode-bidi: isolate; direction: ltr; font-variant-numeric: tabular-nums; font-family: "Noto Sans", "DejaVu Sans", sans-serif; }
+h1 { font-size: 17pt; margin: 0; }
+.head { display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 2.5px solid #00806B; padding-bottom: 10px; margin-bottom: 14px; }
+.shop { font-size: 15pt; font-weight: 700; }
+.muted { color: #5A6560; }
+.doc { text-align: end; }
+.doc .t { font-size: 13pt; font-weight: 700; color: #00806B; text-transform: uppercase; letter-spacing: .06em; }
+table { width: 100%; border-collapse: collapse; }
+th { background: #EFEBE3; text-align: start; font-size: 8.5pt; padding: 6px 7px; border-bottom: 1px solid #CFC6B6; }
+td { padding: 6px 7px; border-bottom: 1px solid #E4DDD1; vertical-align: top; }
+.e { text-align: end; }
+.totals { width: 46%; margin-inline-start: auto; margin-top: 10px; }
+.totals td { border: 0; padding: 3px 7px; }
+.totals .grand td { font-size: 12pt; font-weight: 700; border-top: 1.5px solid #15201C; padding-top: 6px; }
+.box { border: 1px solid #E4DDD1; border-radius: 6px; padding: 8px 10px; }
+.foot { margin-top: 22px; font-size: 8.5pt; color: #5A6560; border-top: 1px solid #E4DDD1; padding-top: 8px; }
+.sw { display: inline-block; width: 9px; height: 9px; border-radius: 2px; border: 1px solid #0002; margin-inline-end: 4px; }
+</style>
+</head>
+<body>
+<div class="head">
+  <div>
+    <div class="shop">{% if lang == 'ur' %}<span class="ur">{{ shop.name_ur|default:shop.name_en }}</span>{% else %}{{ shop.name_en }}{% endif %}</div>
+    <div class="muted">{% if lang == 'ur' and shop.address_ur %}<span class="ur">{{ shop.address_ur }}</span>{% else %}{{ shop.address_en }}{% endif %}</div>
+    {% if shop.phone %}<div class="muted num">{{ shop.phone }}</div>{% endif %}
+    {% if shop.tax_id %}<div class="muted num">NTN/STRN: {{ shop.tax_id }}</div>{% endif %}
+  </div>
+  <div class="doc">{% block doc %}{% endblock %}</div>
+</div>
+{% block body %}{% endblock %}
+</body>
+</html>

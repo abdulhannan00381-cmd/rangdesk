@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RangDesk — Handover</title>
+<style>
+  :root { --ink:#15201C; --mu:#5A6560; --ac:#00806B; --bd:#E4DDD1; --bg:#F6F3EE; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:15px/1.6 "Segoe UI", system-ui, Arial, sans-serif; }
+  main { max-width: 880px; margin: 0 auto; padding: 40px 24px 64px; }
+  header { background:#10211D; color:#fff; border-radius:18px; padding:28px 30px; margin-bottom:26px; }
+  header h1 { margin:0 0 4px; font-size:28px; letter-spacing:-.01em; }
+  header p { margin:0; color:#B9C9C2; }
+  .ur { font-family:"Noto Nastaliq Urdu","Segoe UI",serif; }
+  section { background:#fff; border:1px solid var(--bd); border-radius:16px; padding:22px 26px; margin-bottom:18px; }
+  h2 { margin:0 0 10px; font-size:19px; }
+  h3 { margin:16px 0 6px; font-size:15.5px; }
+  ol, ul { padding-left: 22px; margin: 8px 0; }
+  li { margin: 4px 0; }
+  code, .k { font-family: Consolas, "Cascadia Mono", monospace; background:#EFEBE3; padding:1px 6px; border-radius:6px; font-size:13.5px; }
+  pre { background:#10211D; color:#E8F3EF; padding:12px 14px; border-radius:10px; overflow:auto; font-size:13px; }
+  table { width:100%; border-collapse:collapse; margin:8px 0; font-size:14px; }
+  th, td { text-align:left; padding:7px 9px; border-bottom:1px solid var(--bd); vertical-align:top; }
+  th { background:#F3EFE8; font-weight:600; }
+  .ok { color:#0B7A43; font-weight:600; } .no { color:#B4441E; font-weight:600; }
+  .note { background:#FFF7E6; border:1px solid #F0D9A8; border-radius:10px; padding:10px 14px; margin:10px 0; }
+  .muted { color:var(--mu); }
+</style>
+</head>
+<body>
+<main>
+<header>
+  <h1>RangDesk <span class="ur">رنگ ڈیسک</span></h1>
+  <p>Point of sale and back office for a retail paint shop, in English and Urdu. Handover pack.</p>
+</header>
+
+<section>
+  <h2>1. What is in this pack</h2>
+  <table>
+    <tr><th>Folder / file</th><th>What it is</th></tr>
+    <tr><td><code>1-RangDesk-Windows</code></td><td>The ready-to-run Windows program. Double-click <code>RangDesk.exe</code>. Nothing to install.</td></tr>
+    <tr><td><code>2-Source-Code</code></td><td>Full source code: backend (Python/Django), frontend (Next.js/TypeScript), Docker setup, Windows build script, tests.</td></tr>
+    <tr><td><code>HANDOVER.html</code></td><td>This document.</td></tr>
+  </table>
+  <p class="muted">No passwords, keys or shop data are included. Every installation creates its own owner account and secret key on first start.</p>
+</section>
+
+<section>
+  <h2>2. Run it on a Windows PC</h2>
+  <ol>
+    <li>Copy the folder <code>1-RangDesk-Windows\RangDesk</code> to the shop PC, for example <code>C:\RangDesk</code>. Do not put it in "Program Files"; the program stores its data in its own folder.</li>
+    <li>Double-click <b>RangDesk.exe</b>.
+      <ul>
+        <li>Windows may say <i>"Windows protected your PC"</i>. Click <b>More info → Run anyway</b>. The program is not code-signed, which needs a paid certificate.</li>
+        <li>Windows Firewall may ask about network access. Allow <b>Private networks</b> if other tills or phones should connect.</li>
+      </ul>
+    </li>
+    <li><b>First start only:</b> a black window asks for the <b>owner username and password</b>, and whether to load <b>demo data</b>.
+      <ul>
+        <li>Type <code>DEMO</code> for a trial with sample products and about 3 months of sample sales.</li>
+        <li>Press Enter for a real, empty shop.</li>
+      </ul>
+    </li>
+    <li>The browser opens RangDesk. Sign in with the owner account.</li>
+  </ol>
+
+  <h3>Daily use</h3>
+  <ul>
+    <li>Keep the black window <i>"RangDesk - shop server"</i> open while the shop is working. Closing it stops RangDesk.</li>
+    <li>Other tills, tablets or phones on the same Wi-Fi open the address shown in that window, e.g. <code>http://192.168.1.10:3765</code>.</li>
+    <li>In the app, the owner creates a user for each staff member: <b>Settings → Users &amp; roles</b>.</li>
+  </ul>
+
+  <h3>Data and backups</h3>
+  <ul>
+    <li>All shop data is in the <code>data</code> folder next to <code>RangDesk.exe</code>:
+      <ul>
+        <li><code>rangdesk.sqlite3</code>: the database</li>
+        <li><code>backups\</code>: an automatic copy each day RangDesk starts; the last 30 are kept</li>
+        <li><code>media\</code>: the shop logo</li>
+        <li><code>secret.key</code></li>
+      </ul>
+    </li>
+    <li><b>Copy the <code>data</code> folder off the PC regularly</b>, to a USB drive or another computer.</li>
+    <li>To move to a new PC, copy the whole RangDesk folder including <code>data</code>.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>3. Modules</h2>
+  <table>
+    <tr><th>Module</th><th>Main features</th></tr>
+    <tr><td>Dashboard</td><td>Net sales, gross profit, cash collected and receivables. Monthly chart, sales by category and payment method, best sellers, low stock, khata ageing.</td></tr>
+    <tr><td>Billing (POS)</td><td>
+      <ul>
+        <li>Shifts with opening cash; product tiles; barcode scan; shade and pack picker.</li>
+        <li>Painter and contractor prices; discounts with a cashier limit; held bills.</li>
+        <li>Payments: cash, bank, card, JazzCash, Easypaisa, udhaar.</li>
+        <li>Manager approval pop-up; F9 completes a sale.</li>
+      </ul>
+    </td></tr>
+    <tr><td>Invoices &amp; returns</td><td>Invoice search and export. Returns as credit notes; tinted paint is never restocked. Shift / day close with a cash count.</td></tr>
+    <tr><td>Quotations</td><td>Estimates for painters and sites, with expiry. Convert to an invoice.</td></tr>
+    <tr><td>Customers · Khata</td><td>Udhaar ledger, credit limits, ageing, payments received, statement, shade history.</td></tr>
+    <tr><td>Inventory</td><td>Products and prices; shop and godown stock; stock movements, adjustments, stock counts and transfers; stock valuation matched to the accounts.</td></tr>
+    <tr><td>Purchases</td><td>Purchase order → goods received (stock goes up) → supplier bill → payment. Plus suppliers, reorder list and returns to supplier.</td></tr>
+    <tr><td>Tinting</td><td>Manual mixes with recipes and recipe versions. Base and colorants leave stock once. Tin label.</td></tr>
+    <tr><td>Accounts</td><td>Double-entry chart of accounts, journals (corrected by reversal), expenses, bank deposits, owner drawings.</td></tr>
+    <tr><td>Reports</td><td>Sales, profit &amp; loss, balance sheet, trial balance, receivables, payables, stock valuation, slow-moving stock, expenses, tax, shift close. Export to print / PDF, Excel and CSV.</td></tr>
+    <tr><td>Settings</td><td>Shop details and logo, receipts (80 mm / 58 mm / A4, English / Urdu / both), tax rate, users and roles, audit log.</td></tr>
+  </table>
+  <p>The whole interface works in English and Urdu (right-to-left, Nastaliq font) and in light and dark mode. Layouts adapt to PC, tablet and phone screens.</p>
+  <p><b>Roles:</b> owner, manager, cashier, inventory staff, accountant. Permissions are checked on the server. Cashiers cannot see cost prices or change prices.</p>
+</section>
+
+<section>
+  <h2>4. How the numbers are kept correct</h2>
+  <ul>
+    <li>Every business event posts a <b>balanced double-entry journal</b>; unbalanced entries are rejected. This covers sales, receipts, returns, goods received, bills, payments, mixes, adjustments, expenses and shift close.</li>
+    <li>Posted documents are never edited. Corrections are credit notes or reversals, and are recorded in the audit log.</li>
+    <li>Stock is valued at moving weighted-average cost. The stock valuation report equals the Inventory account.</li>
+    <li>Stock rises only when goods are received, not when a supplier bill is entered.</li>
+    <li>Khata payments reduce the receivable and are <b>not</b> counted as sales.</li>
+    <li>Document numbers are gap-free per year. Repeated clicks or dropped connections do not create duplicate sales.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>5. What was tested</h2>
+  <table>
+    <tr><th>Check</th><th>Result</th></tr>
+    <tr><td>19 automated business tests: sale and stock, costing, returns, khata, tinting, purchasing, approvals, ledger balance</td><td class="ok">Pass</td></tr>
+    <tr><td>Windows program from a clean folder: first start, owner setup, demo data, sign-in, a real sale, restart with a daily backup, closing the window stops everything</td><td class="ok">Pass</td></tr>
+    <tr><td>Docker / PostgreSQL install with a full year of demo data (2,775 invoices)</td><td class="ok">Trial balance balanced</td></tr>
+    <tr><td>All 11 modules open without errors. Phone width, Urdu right-to-left, light and dark, tablet.</td><td class="ok">Pass</td></tr>
+    <tr><td>Receipts 80 mm / 58 mm, and A4 invoice in Urdu</td><td class="ok">Pass</td></tr>
+  </table>
+  <p class="muted">Billing was tested end to end in the browser. The other modules were checked for loading and layout; their rules are covered by the automated tests rather than by clicking through every form.</p>
+</section>
+
+<section>
+  <h2>6. Limits — what RangDesk does not do</h2>
+  <ul>
+    <li><span class="no">No payment gateway.</span> Cash, bank, card, JazzCash and Easypaisa are recorded only; no money is moved.</li>
+    <li><span class="no">No FBR integration.</span> Tax uses the rate set in Settings and is for internal records only.</li>
+    <li><span class="no">No tinting-machine connection.</span> Colorant amounts are entered by hand.</li>
+    <li><span class="no">No silent printing.</span> Receipts and A4 documents print through the browser's print dialog.</li>
+    <li>In the <b>Windows program</b>, A4 documents open as a print-ready page (Print, or "Save as PDF"). The Docker/server version produces PDF files directly.</li>
+    <li>Demo prices, products and shade names are made up. Enter the shop's own catalogue before real use.</li>
+    <li>On-screen colour swatches are approximate.</li>
+    <li>The PC running RangDesk must be on; tills cannot sell without it. There is no offline mode.</li>
+    <li>A cash refund is not blocked when it is larger than the cash in the drawer.</li>
+    <li>The Windows program is not code-signed, so Windows shows a warning on first run.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>7. For developers</h2>
+  <h3>Stack</h3>
+  <ul>
+    <li><b>Backend:</b> Python 3.12, Django 5.2, Django REST Framework; PostgreSQL (server) or SQLite (Windows program); WeasyPrint for PDFs.</li>
+    <li><b>Frontend:</b> Next.js 15, React 19, TypeScript, Tailwind; fonts are bundled, so no internet is needed.</li>
+    <li><b>Windows program:</b> PyInstaller-frozen backend served by Waitress on 127.0.0.1:8765, plus Node running the Next.js server on port 3765.</li>
+  </ul>
+
+  <h3>Source layout (<code>2-Source-Code</code>)</h3>
+<pre>backend/erp/models     data model
+backend/erp/services   all business rules (posting, stock, costing, approvals)
+backend/erp/api        HTTP endpoints, exports, A4 documents
+backend/erp/tests      automated business tests
+frontend/              Next.js app (all screens)
+desktop/               Windows program: launcher.py, build.py
+docker-compose.yml     server install (PostgreSQL)
+scripts/               database backup scripts
+README.md              full setup guide</pre>
+
+  <h3>Common commands</h3>
+<pre># run the tests
+cd backend
+python -m pip install -r requirements.txt
+set DATABASE_ENGINE=sqlite&amp; set DJANGO_DEBUG=1&amp; python manage.py test erp
+
+# rebuild the Windows program (needs Node.js and: pip install pyinstaller waitress)
+cd frontend &amp;&amp; npm ci &amp;&amp; cd ..
+python desktop\build.py          -&gt; desktop\dist\RangDesk
+
+# server install with Docker
+copy .env.example .env           (then set strong values)
+docker compose up -d --build     -&gt; http://&lt;server-ip&gt;:3000</pre>
+</section>
+</main>
+</body>
+</html>

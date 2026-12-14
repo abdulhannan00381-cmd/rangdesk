@@ -1,0 +1,52 @@
+{% extends "pdf/base.html" %}
+{% load rd %}
+{% block doc %}
+<div class="t">{% if doc == 'quotation' %}{% if lang == 'ur' %}<span class="ur">کوٹیشن</span>{% else %}Quotation{% endif %}{% else %}{% if lang == 'ur' %}<span class="ur">انوائس</span>{% else %}Invoice{% endif %}{% endif %}</div>
+<div class="num" style="font-size: 11pt; font-weight: 700">{{ s.number }}</div>
+<div class="num muted">{{ s.date|local }}</div>
+{% if doc == 'quotation' %}<div class="muted">{% if lang == 'ur' %}<span class="ur">کار آمد تا</span>{% else %}Valid until{% endif %} <span class="num">{{ s.valid_until|date:"d M Y" }}</span></div>{% endif %}
+{% endblock %}
+{% block body %}
+<div style="display: flex; gap: 12px; margin-bottom: 12px">
+  <div class="box" style="flex: 1">
+    <div class="muted" style="font-size: 8pt">{% if lang == 'ur' %}<span class="ur">گاہک</span>{% else %}BILL TO{% endif %}</div>
+    <div style="font-weight: 700">{% if lang == 'ur' and s.customer and s.customer.name_ur %}<span class="ur">{{ s.customer.name_ur }}</span>{% else %}{{ s.customer_name|default:"Walk-in" }}{% endif %}</div>
+    {% if s.customer_phone %}<div class="num muted">{{ s.customer_phone }}</div>{% endif %}
+    {% if s.site %}<div class="muted">{{ s.site }}</div>{% endif %}
+  </div>
+  {% if doc == 'invoice' %}
+  <div class="box" style="flex: 1">
+    <div class="muted" style="font-size: 8pt">{% if lang == 'ur' %}<span class="ur">کیشیئر</span>{% else %}CASHIER{% endif %}</div>
+    <div>{{ s.cashier.display_name }}</div>
+    {% if s.quotation %}<div class="muted num">Ref {{ s.quotation.number }}</div>{% endif %}
+  </div>
+  {% endif %}
+</div>
+<table>
+  <thead><tr><th style="width: 5%">#</th><th>{% if lang == 'ur' %}<span class="ur">تفصیل</span>{% else %}Item{% endif %}</th><th class="e" style="width: 9%">{% if lang == 'ur' %}<span class="ur">تعداد</span>{% else %}Qty{% endif %}</th><th class="e" style="width: 13%">{% if lang == 'ur' %}<span class="ur">ریٹ</span>{% else %}Rate{% endif %}</th><th class="e" style="width: 12%">{% if lang == 'ur' %}<span class="ur">رعایت</span>{% else %}Disc.{% endif %}</th><th class="e" style="width: 15%">{% if lang == 'ur' %}<span class="ur">رقم</span>{% else %}Amount{% endif %}</th></tr></thead>
+  <tbody>
+  {% for l in lines %}
+  <tr><td class="num">{{ forloop.counter }}</td><td>{% if lang == 'ur' and l.name_ur %}<span class="ur">{{ l.name_ur }}</span>{% else %}{{ l.name_en }}{% endif %}<div class="num muted" style="font-size: 7.5pt">{{ l.sku.sku }}</div></td>
+  <td class="e num">{{ l.qty|qty }}</td><td class="e num">{{ l.unit_price|rs }}</td><td class="e num">{% if l.discount %}{{ l.discount|rs }}{% endif %}</td><td class="e num">{{ l.line_total|rs }}</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+<table class="totals">
+  <tr><td>{% if lang == 'ur' %}<span class="ur">کل رقم</span>{% else %}Subtotal{% endif %}</td><td class="e num">Rs {{ s.subtotal|rs }}</td></tr>
+  {% if s.discount_total %}<tr><td>{% if lang == 'ur' %}<span class="ur">رعایت</span>{% else %}Discount{% endif %}</td><td class="e num">− Rs {{ s.discount_total|rs }}</td></tr>{% endif %}
+  {% if s.tax_total %}<tr><td>{{ shop.tax_label }} ({{ s.tax_rate|qty }}%)</td><td class="e num">Rs {{ s.tax_total|rs }}</td></tr>{% endif %}
+  <tr class="grand"><td>{% if lang == 'ur' %}<span class="ur">واجب الادا</span>{% else %}Total{% endif %}</td><td class="e num">Rs {{ s.total|rs }}</td></tr>
+  {% if doc == 'invoice' %}
+  {% for p in payments %}<tr><td class="muted">{{ p.get_method_display }}</td><td class="e num muted">Rs {{ p.amount|rs }}</td></tr>{% endfor %}
+  {% if s.change_given %}<tr><td class="muted">{% if lang == 'ur' %}<span class="ur">بقایا واپس</span>{% else %}Change{% endif %}</td><td class="e num muted">Rs {{ s.change_given|rs }}</td></tr>{% endif %}
+  {% if s.credit_amount %}<tr><td style="font-weight: 700">{% if lang == 'ur' %}<span class="ur">ادھار (کھاتہ)</span>{% else %}On credit (khata){% endif %}</td><td class="e num" style="font-weight: 700">Rs {{ s.credit_amount|rs }}</td></tr>{% endif %}
+  {% if balance is not None %}<tr><td class="muted">{% if lang == 'ur' %}<span class="ur">کھاتہ بیلنس</span>{% else %}Khata balance{% endif %}</td><td class="e num muted">Rs {{ balance|rs }}</td></tr>{% endif %}
+  {% endif %}
+</table>
+{% if s.note %}<div class="box" style="margin-top: 12px">{{ s.note }}</div>{% endif %}
+<div class="foot">
+  {% if lang == 'ur' and shop.receipt_footer_ur %}<span class="ur">{{ shop.receipt_footer_ur }}</span>{% else %}{{ shop.receipt_footer_en }}{% endif %}
+  {% if doc == 'quotation' %}<div>{% if lang == 'ur' %}<span class="ur">قیمتیں تبدیل ہو سکتی ہیں۔ یہ انوائس نہیں ہے۔</span>{% else %}Prices may change after the validity date. This is not an invoice.{% endif %}</div>{% endif %}
+  <div>{% if lang == 'ur' %}<span class="ur">رنگ کا نمونہ اسکرین / پرنٹ پر مختلف دکھائی دے سکتا ہے۔</span>{% else %}Colour swatches are approximate; check the physical shade card.{% endif %}</div>
+</div>
+{% endblock %}
